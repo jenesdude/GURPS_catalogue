@@ -4,26 +4,26 @@ import com.gurps.model.Character;
 import com.gurps.repository.CharacterRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
 import java.util.List;
 
 @Service
 public class CharacterService {
+    private final CharacterRepository repository;
 
-    private final CharacterRepository characterRepository;
+    public CharacterService(CharacterRepository repository) {
+        this.repository = repository;
+    }
 
-    public CharacterService(CharacterRepository characterRepository) {
-        this.characterRepository = characterRepository;
+    public Character save(Character character) {
+        return repository.save(character);
+    }
+
+    public Optional<Character> getCharacterById(Long id) {
+        return repository.findById(id);
     }
 
     public List<Character> getAllCharacters() {
-        return characterRepository.findAll();
-    }
-
-    public Character saveCharacter(Character character) {
-        return characterRepository.save(character);
-    }
-
-    public Character getCharacterById(Long id) {
-        return characterRepository.findById(id).orElse(null);
+        return repository.findAll();
     }
 }
