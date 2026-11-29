@@ -6,6 +6,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Optional;
+
 @Controller
 @RequestMapping("/characters")
 public class CharacterController {
@@ -36,16 +38,19 @@ public class CharacterController {
 
     @PostMapping("/save")
     public String saveCharacter(@ModelAttribute("character") Character character) {
-        Character saved = characterService.saveCharacter(character);
+        Character saved = characterService.save(character);
         return "redirect:/characters/" + saved.getId();
     }
 
     @GetMapping("/{id}")
     public String viewCharacter(@PathVariable("id") Long id, Model model) {
-        Character character = characterService.getCharacterById(id);
-        if (character == null) {
+        Optional<Character> characterOpt = characterService.getCharacterById(id);
+
+        if (characterOpt.isEmpty()) {
             return "redirect:/characters";
         }
+
+        Character character = characterOpt.get();
         model.addAttribute("character", character);
         return "character-view";
     }
