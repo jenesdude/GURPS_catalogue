@@ -1,35 +1,61 @@
 package com.gurps.model;
 
+import jakarta.persistence.*;
+
+@Entity
 public class Skill {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @ManyToOne
+    @JoinColumn(name = "definition_id")
+    private SkillDefinition definition;
+
+    @ManyToOne
+    @JoinColumn(name = "character_id")
+    private Character character;
+
     private String name;
-    private String attribute;   // ST, DX, IQ или HT — от какой характеристики считается навык
-    private String difficulty;  // Easy, Average, Hard, Very Hard
-    private int points;         // потрачено очков на навык
+    private int cost;
+    private int baseLevel;
+    private Attribute attribute;
+    private SkillDifficulty difficulty;
+    private String description;
 
-    public Skill() {
-    }
+    public Skill() { }
 
-    public Skill(String name, String attribute, String difficulty, int points) {
-        this.name = name;
-        this.attribute = attribute;
-        this.difficulty = difficulty;
-        this.points = points;
+    public Skill(SkillDefinition skillDefinition) {
+        this.definition = skillDefinition;
+        this.name = definition.getName();
+        this.cost = 0;
+        this.baseLevel = 0;
+        this.attribute = definition.getAttribute();
+        this.difficulty = definition.getDifficulty();
+        this.description = definition.getDescription();
     }
 
     public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+
+    public SkillDefinition getDefinition() { return definition; }
 
     public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
 
-    public String getAttribute() { return attribute; }
-    public void setAttribute(String attribute) { this.attribute = attribute; }
+    public int getCost() { return cost; }
 
-    public String getDifficulty() { return difficulty; }
-    public void setDifficulty(String difficulty) { this.difficulty = difficulty; }
+    public int getBaseLevel() { return baseLevel; }
+    public void setBaseLevel(int level) {
+        if (level >= 3 && level <= 30) {
+            this.baseLevel = level;
+            this.cost = 0;
+//            this.cost = Skill Cost Table
+        }
+    }
 
-    public int getPoints() { return points; }
-    public void setPoints(int points) { this.points = points; }
+    public Attribute getAttribute() { return attribute; }
+
+    public SkillDifficulty getDifficulty() { return difficulty; }
+
+    public String getDescription() { return description; }
 }

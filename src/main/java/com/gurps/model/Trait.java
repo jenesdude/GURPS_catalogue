@@ -1,35 +1,58 @@
 package com.gurps.model;
 
+import jakarta.persistence.*;
+
+@Entity
 public class Trait {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @ManyToOne
+    @JoinColumn(name = "definition_id")
+    private TraitDefinition definition;
+
+    @ManyToOne
+    @JoinColumn(name = "character_id")
+    private Character character;
+
     private String name;
     private int cost;           // стоимость в очках (может быть отрицательной для недостатков)
+    private int level;
     private String description;
-    private boolean disadvantage; // true — недостаток, false — преимущество
+    private TraitType type;
 
-    public Trait() {
-    }
+    public Trait() { }
 
-    public Trait(String name, int cost, String description, boolean disadvantage) {
-        this.name = name;
-        this.cost = cost;
-        this.description = description;
-        this.disadvantage = disadvantage;
+    public Trait(TraitDefinition traitDefinition) {
+        this.definition = traitDefinition;
+        this.name = definition.getName();
+        this.cost = definition.getCost();
+        this.level = 0;
+        this.description = definition.getDescription();
+        this.type = definition.getType();
     }
 
     public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+
+    public TraitDefinition getDefinition() { return definition; }
 
     public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
 
     public int getCost() { return cost; }
-    public void setCost(int cost) { this.cost = cost; }
+
+    public int getLevel() { return level; }
+    public void setLevel(int level) {
+        if (this.definition.getMaxLevel() != 0  // is levelable
+                && this.definition.getMaxLevel() <= level
+                && level > 0) {
+            this.level = level;
+            this.cost = this.definition.getCost() * level;
+        }
+    }
 
     public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
 
-    public boolean isDisadvantage() { return disadvantage; }
-    public void setDisadvantage(boolean disadvantage) { this.disadvantage = disadvantage; }
+    public TraitType getType() { return type; }
 }
