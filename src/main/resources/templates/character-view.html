@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Просмотр персонажа GURPS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<h1>Персонаж GURPS</h1>
+
+<div class="character-card">
+    <h2 th:text="${character.name}">Имя персонажа</h2>
+
+    <div class="info-block">
+        <p><strong>Базовое количество очков:</strong> <span th:text="${character.pointsTotal}">100</span></p>
+        <p><strong>Потрачено очков:</strong> <span th:text="${character.pointsSpent}">0</span></p>
+        <p><strong>Всего очков:</strong> <span th:text="${character.pointsTotal}-${character.pointsSpent}">0</span></p>
+    </div>
+
+    <h3>Первичные характеристики</h3>
+    <div class="attributes">
+        <p><strong>Сила (ST):</strong> <span th:text="${character.strength}">10</span></p>
+        <p><strong>Ловкость (DX):</strong> <span th:text="${character.dexterity}">10</span></p>
+        <p><strong>Интеллект (IQ):</strong> <span th:text="${character.intelligence}">10</span></p>
+        <p><strong>Здоровье (HT):</strong> <span th:text="${character.health}">10</span></p>
+    </div>
+
+    <div class="actions">
+        <a th:href="@{/characters/{id}/edit(id=${character.id})}" class="btn">Изменить персонажа</a>
+        <p></p>
+        <a th:href="@{/characters}" class="btn">Назад к списку персонажей</a>
+    </div>
+</div>
+</body>
+</html>
