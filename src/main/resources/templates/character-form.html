@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Создание персонажа GURPS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<h1>Новый персонаж</h1>
+<!-- Existing Character -->
+<form th:if="${character.id != null}"
+      th:action="@{/characters/{id}(id=${character.id})}"
+      th:object="${character}" method="post">
+
+    <div>Тут обновляем форму</div>
+
+    <input type="hidden" th:field="*{id}">
+    <button type="submit">Обновить персонажа</button>
+</form>
+
+<!-- New Character -->
+<form th:unless="${character.id != null}"
+      th:action="@{/characters}"
+      th:object="${character}" method="post">
+
+    <div class="form-group">
+        <label for="name">Имя персонажа:</label>
+        <input type="text" id="name" th:field="*{name}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="pointsTotal">Базовое количество очков:</label>
+        <input type="number" id="pointsTotal" th:field="*{pointsTotal}" value=100>
+    </div>
+
+    <div class="form-group">
+        <label for="pointsTotal">Потрачено очков:</label>
+        <span type="number" id="pointsSpent" th:field="*{pointsSpent}" value=0></span>
+    </div>
+
+    <h3>Первичные характеристики</h3>
+
+    <div class="form-group">
+        <label for="strength">Сила (ST):</label>
+        <input type="number" id="strength" th:field="*{strength}" value="10">
+        <label for="dexterity">Ловкость (DX):</label>
+        <input type="number" id="dexterity" th:field="*{dexterity}" value="10">
+        <label for="intelligence">Интеллект (IN):</label>
+        <input type="number" id="intelligence" th:field="*{intelligence}" value="10">
+        <label for="health">Здоровье (HT):</label>
+        <input type="number" id="health" th:field="*{health}" value="10">
+    </div>
+
+    <br>
+    <button type="submit">Сохранить персонажа</button>
+</form>
+
+<br>
+<a th:href="@{/characters}">Назад к списку персонажей</a>
+</body>
+</html>
