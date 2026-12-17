@@ -16,6 +16,10 @@ public class CharacterService {
     }
 
     public Character save(Character character) {
+        character.recalculateSecondaryBonuses();
+        int spent = PointCalculator.calculateTotalSpent(character);
+        character.setPointsSpent(spent);
+
         return repository.save(character);
     }
 
