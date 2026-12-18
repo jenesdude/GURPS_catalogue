@@ -1,6 +1,8 @@
 package com.gurps.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.MapKeyJdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -26,11 +28,11 @@ public class SkillDefinition {
     @Enumerated(EnumType.STRING)
     private SkillDifficulty difficulty;
 
-    @ElementCollection
-    @CollectionTable(name = "skill_default_attributes", joinColumns = @JoinColumn(name = "skill_def_id"))
-    @MapKeyEnumerated(EnumType.STRING)
-    @Column(name = "default_value")
-    private Map<Attribute, Integer> defaultAttributes = new HashMap<>();
+//    @CollectionTable(name = "skill_default_attributes", joinColumns = @JoinColumn(name = "skill_def_id"))
+//    @MapKeyEnumerated(EnumType.STRING)
+//    @MapKeyJdbcTypeCode(SqlTypes.NAMED_ENUM)
+//    @Column(name = "default_value")
+//    private Map<Attribute, Integer> defaultAttributes = new HashMap<>();
 
     public SkillDefinition() { }
 
@@ -40,7 +42,7 @@ public class SkillDefinition {
         this.difficulty = difficulty;
         this.description = description;
         this.attribute = attribute;
-        this.defaultAttributes = defaultAttributes != null ? defaultAttributes: new HashMap<>();
+//        this.defaultAttributes = defaultAttributes != null ? defaultAttributes: new HashMap<>();
     }
 
     public Long getId() { return id; }
@@ -53,10 +55,10 @@ public class SkillDefinition {
 
     public SkillDifficulty getDifficulty() { return this.difficulty; }
 
-    public Map<Attribute, Integer> getDefaultAttributes() { return defaultAttributes; }
-    public void setDefaultAttributes(Map<Attribute, Integer>defaultAttributes) {
-        this.defaultAttributes = defaultAttributes;
-    }
+//    public Map<Attribute, Integer> getDefaultAttributes() { return defaultAttributes; }
+//    public void setDefaultAttributes(Map<Attribute, Integer>defaultAttributes) {
+//        this.defaultAttributes = defaultAttributes;
+//    }
 
     public String getDescription() { return this.description; }
 }
