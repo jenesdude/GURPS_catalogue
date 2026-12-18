@@ -6,22 +6,13 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<h1>Новый персонаж</h1>
-<!-- Existing Character -->
-<form th:if="${character.id != null}"
-      th:action="@{/characters/{id}(id=${character.id})}"
-      th:object="${character}" method="post">
+<h1>Персонаж</h1>
 
-    <div>Тут обновляем форму</div>
-
-    <input type="hidden" th:field="*{id}">
-    <button type="submit">Обновить персонажа</button>
-</form>
-
-<!-- New Character -->
-<form th:unless="${character.id != null}"
-      th:action="@{/characters}"
-      th:object="${character}" method="post">
+<form th:action="${character.id != null}
+                 ? @{/characters/{id}(id=${character.id})}
+                 : @{/characters}"
+      th:object="${character}"
+      method="post">
 
     <div class="form-group">
         <label for="name">Имя персонажа:</label>
@@ -35,24 +26,36 @@
 
     <div class="form-group">
         <label for="pointsTotal">Потрачено очков:</label>
-        <span type="number" id="pointsSpent" th:field="*{pointsSpent}" value=0></span>
+        <span id="pointsSpent" th:text="${character.pointsSpent}">0</span>
     </div>
 
     <h3>Первичные характеристики</h3>
 
     <div class="form-group">
         <label for="strength">Сила (ST):</label>
-        <input type="number" id="strength" th:field="*{strength}" value="10">
+        <input type="number" id="strength" th:field="*{strength}" value="10" onchange="recalculateSecondary()">
         <label for="dexterity">Ловкость (DX):</label>
-        <input type="number" id="dexterity" th:field="*{dexterity}" value="10">
-        <label for="intelligence">Интеллект (IN):</label>
-        <input type="number" id="intelligence" th:field="*{intelligence}" value="10">
+        <input type="number" id="dexterity" th:field="*{dexterity}" value="10" onchange="recalculateSecondary()">
+        <label for="intelligence">Интеллект (IQ):</label>
+        <input type="number" id="intelligence" th:field="*{intelligence}" value="10" onchange="recalculateSecondary()">
         <label for="health">Здоровье (HT):</label>
-        <input type="number" id="health" th:field="*{health}" value="10">
+        <input type="number" id="health" th:field="*{health}" value="10" onchange="recalculateSecondary()">
+        <label for="will">Воля (Will):</label>
+        <input type="number" id="will" th:field="*{will}" value="10">
+        <label for="perception">Восприятие (Per):</label>
+        <input type="number" id="perception" th:field="*{perception}" value="10">
+        <label for="fatiguePoints">Единицы усталости (FP):</label>
+        <input type="number" id="fatiguePoints" th:field="*{fatiguePoints}" value="10">
+        <label for="basicSpeed">Базовая скорость (Basic Speed):</label>
+        <input type="number" id="basicSpeed" th:field="*{basicSpeed}" value="5.0">
+        <label for="basicMove">Базовое движение (Basic Move):</label>
+        <input type="number" id="basicMove" th:field="*{basicMove}" value="5">
     </div>
 
     <br>
-    <button type="submit">Сохранить персонажа</button>
+    <button type="submit" th:text="${character.id != null} ? 'Обновить' : 'Создать'">
+        Сохранить
+    </button>
 </form>
 
 <br>
