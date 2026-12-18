@@ -1,1 +1,0 @@
-# GURPS catalogue
