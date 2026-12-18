@@ -8,8 +8,10 @@
 <h1>Персонажи GURPS</h1>
 <p th:if="${#lists.isEmpty(characters)}">Пока нет ни одного персонажа.</p>
 <ul th:unless="${#lists.isEmpty(characters)}">
-    <li th:each="c : ${characters}">
-        <a th:href="@{/characters/{id}(id=${c.id})}" th:text="${c.name}">Имя</a>
+    <li th:each="character : ${characters}">
+        <a th:href="@{/characters/{id}(id=${character.id})}" th:text="${character.name}">Имя</a>
+        <a th:href="@{/characters/{id}/edit(id=${character.id})}">Редактировать</a>
+        <a th:href="@{/characters/{id}(id=${character.id})}">Просмотр</a>
     </li>
 </ul>
 <a th:href="@{/characters/new}">Создать персонажа</a>
